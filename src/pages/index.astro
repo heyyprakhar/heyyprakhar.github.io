@@ -1,0 +1,170 @@
+---
+import Layout from '../layouts/Layout.astro';
+import '../styles/global.css';
+
+const stats = [
+  { n: 25, s: '+', l: 'OWASP vulnerabilities found' },
+  { n: 6, s: '', l: 'applications penetration tested' },
+  { n: 50, s: '+', l: 'IAM policies audited' },
+  { n: 12, s: '', l: 'automated exploit tests' },
+];
+const tools = ['OWASP ZAP','Caido','Semgrep','Bandit','Trivy','Checkov','Gitleaks','pip-audit','GitHub Actions','Terraform','AWS IAM','Python','Pytest','Bash'];
+const pipeline = [['Commit','git'],['SAST','Semgrep'],['Secrets','Gitleaks'],['Deps','pip-audit'],['Container','Trivy'],['IaC','Checkov'],['DAST','OWASP ZAP'],['Deploy','gated']];
+const skills = [
+  { t: 'Security engineering', c: ['Web & API pentesting','OWASP Top 10','Secure code review','STRIDE threat modeling','CVSS scoring','Business logic testing'] },
+  { t: 'Tools & automation', c: ['OWASP ZAP','Caido','Semgrep','Bandit','Trivy','Checkov','Gitleaks','pip-audit','GitHub Actions'] },
+  { t: 'Cloud & languages', c: ['AWS IAM','Cloud security audits','Secrets Manager','Terraform','Python','Pytest','Bash'] },
+];
+const email = 'heyyprakhar@gmail.com';
+const resume = '/Prakhar_Verma_Application_Security_Resume.pdf';
+---
+<Layout title="Prakhar Verma · Application Security Engineer" description="Application Security Engineer focused on web and API security, secure code review, DevSecOps and AWS cloud security.">
+  <header>
+    <div class="wrap">
+      <nav aria-label="Primary">
+        <a class="logo" href="#top"><span class="mark">PV</span>Prakhar Verma</a>
+        <div class="links">
+          <a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a>
+          <a href="#skills">Skills</a><a href="#writing">Writing</a>
+          <a class="hire" href="#contact">Contact</a>
+          <button id="theme" aria-label="Toggle light and dark theme" title="Toggle theme">◐</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <canvas id="net" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="hero">
+        <div>
+          <div class="status"><span class="dot"></span>Open to Application Security roles</div>
+          <h1>
+            <span class="l" style="--i:0"><span>I find the flaws</span></span>
+            <span class="l" style="--i:1"><span>before attackers</span></span>
+            <span class="l" style="--i:2"><span>do.</span></span>
+          </h1>
+          <p class="roles" aria-hidden="true"><b>&gt;</b><span id="role"></span><i class="caret"></i></p>
+          <p class="lead">I'm Prakhar, an application security engineer. I test web apps, APIs and AWS environments, then work with developers to fix the root cause and prove the fix holds.</p>
+          <div class="cta">
+            <a class="btn primary" href="#contact">Get in touch</a>
+            <a class="btn" href={resume} target="_blank" rel="noopener">Download resume</a>
+            <a class="btn" href="https://github.com/heyyprakhar" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="track">{[...tools, ...tools].map(t => <span>{t}</span>)}</div>
+    </div>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="about">
+          <div data-reveal>
+            <h2>Security that engineers can act on.</h2>
+            <p>I focus on <strong>real flaws</strong> in web applications, APIs and cloud configuration: how they can be exploited, and how to fix them cleanly.</p>
+            <p>My work covers authentication, authorization, input validation and business logic testing, manual secure code review, and CI/CD security checks. Every finding comes with clear reproduction steps and remediation guidance, and every fix gets verified.</p>
+          </div>
+          <div class="stats">
+            {stats.map((s, i) => (
+              <div class="stat spot" data-reveal style={`--d:${i * 0.1}s`}>
+                <b data-to={s.n} data-suf={s.s}>{s.n}{s.s}</b><span>{s.l}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="wrap">
+        <div class="sec-h" data-reveal><h2>Where I've worked</h2></div>
+        <div class="tl">
+          <div class="job spot" data-reveal>
+            <div class="job-top"><h3>Security Researcher</h3><span class="when">Nov 2026 – Present</span></div>
+            <p class="org">HackerOne · Independent bug bounty and research</p>
+            <ul class="pts"><li>Hunting for vulnerabilities in web applications and APIs on public bug bounty programs.</li></ul>
+          </div>
+          <div class="job spot" data-reveal>
+            <div class="job-top"><h3>Cloud Security Engineer Intern</h3><span class="when">May 2026 – Oct 2026</span></div>
+            <p class="org">LMR Solutions · New Delhi</p>
+            <ul class="pts">
+              <li>Ran end-to-end penetration tests on <b>6 web and mobile apps</b> before release, finding <b>25+ high and medium OWASP vulnerabilities</b>.</li>
+              <li>Audited <b>50+ IAM policies</b>, S3 buckets and security groups across 4 AWS accounts against least privilege, and fixed <b>18 critical misconfigurations</b>.</li>
+              <li>Sped up vulnerability remediation by <b>35%</b> across 15+ pull requests through manual secure code reviews and defensive coding advice.</li>
+              <li>Cut repeat findings by <b>40%</b> across 3 core API services with standardized remediation playbooks.</li>
+              <li>Reduced pre-release security triage delays by <b>25%</b> by leading weekly vulnerability walkthroughs for 12 developers and QA engineers.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap">
+        <div class="sec-h" data-reveal><h2>Things I've built</h2></div>
+        <div class="project spot" data-reveal>
+          <h3>SecureShip</h3>
+          <p>A paired vulnerable and hardened Flask REST API lab. A CI/CD pipeline attacks the weak build, then verifies every fix in the strong one.</p>
+          <div class="pipe" aria-label="Pipeline stages">
+            {pipeline.map(([a, b], i) => <div class="stage" style={`--i:${i}`}><b>{a}</b><small>{b}</small></div>)}
+          </div>
+          <ul class="pts">
+            <li>Eliminated <b>12 OWASP API flaws</b>, including broken authentication, SQL injection and insecure file handling, with JWT, RBAC, parameterized queries and rate limiting.</li>
+            <li>Built a Pytest exploit suite for <b>100% automated regression checks</b> across 12 controls, cutting manual validation time by 80%.</li>
+            <li>Wrote STRIDE threat models with data-flow diagrams and CVSS-scored reports. Terraform and container configs set up the lab in under 5 minutes.</li>
+          </ul>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">Pytest</span><span class="tag">GitHub Actions</span><span class="tag">Terraform</span><span class="tag">OWASP ZAP</span></div>
+          <a class="btn" href="https://github.com/heyyprakhar" target="_blank" rel="noopener">View on GitHub</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="wrap">
+        <div class="sec-h" data-reveal><h2>What I work with</h2></div>
+        <div class="skills">
+          {skills.map((g, i) => (
+            <div class="skill spot" data-reveal style={`--d:${i * 0.1}s`}>
+              <h3>{g.t}</h3>
+              <div class="chips">{g.c.map(c => <span class="chip">{c}</span>)}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="writing">
+      <div class="wrap">
+        <div class="sec-h" data-reveal><h2>Writing and research</h2><p class="sub">Technical write-ups on web and API vulnerabilities, DevSecOps and cloud hygiene.</p></div>
+        <div data-reveal>
+          <!-- Add one <a class="row"> per Medium post: title, URL -->
+          <a class="row" href="https://medium.com/@heyyprakhar" target="_blank" rel="noopener"><span>Read my write-ups on Medium</span><small>medium.com</small><i>↗</i></a>
+          <a class="row" href="https://x.com/heyyprakhar_" target="_blank" rel="noopener"><span>Follow my security notes on X</span><small>@heyyprakhar_</small><i>↗</i></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="wrap" data-reveal>
+        <h2>Let's make your product harder to break.</h2>
+        <p class="sub">Hiring for application security, or have a project that needs testing? Send me a message.</p>
+        <div class="cta">
+          <a class="btn primary" href={`mailto:${email}`}>Send an email</a>
+          <button class="btn" data-copy={email} type="button"><span>Copy email</span></button>
+        </div>
+        <div class="socials">
+          <a href="https://www.linkedin.com/in/heyyprakhar/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/heyyprakhar" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://x.com/heyyprakhar_" target="_blank" rel="noopener">X</a>
+          <a href="https://medium.com/@heyyprakhar" target="_blank" rel="noopener">Medium</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap"><span>© {new Date().getFullYear()} Prakhar Verma</span><span>Application Security Engineer · India</span></div></footer>
+</Layout>
